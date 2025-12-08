@@ -35,8 +35,8 @@ class TradutorCustomTkinterUX:
         self.root = ctk.CTk()
         self.root.title("📊 Tradutor de Dados Universal")
         
-        # Forçar cor de fundo preta
-        self.root.configure(fg_color="#000000")
+        # Fundo principal Premium Dark Mode
+        self.root.configure(fg_color="#1a1a1a")
         
         # Permitir redimensionamento
         self.root.resizable(True, True)
@@ -65,26 +65,40 @@ class TradutorCustomTkinterUX:
             'delay_traducao': 0.3  # Delay menor para melhor responsividade
         }
         
-        # Cores e estilos para efeitos visuais - Tema Dark Elegante com Cores Vibrantes
+        # Paleta de Cores Premium Dark Mode - Minimalista e Elegante
         self.cores = {
-            'primary': '#10b981',  # Verde vibrante para elementos principais
-            'primary_hover': '#059669',  # Verde escuro no hover
-            'secondary': '#1a202c',  # Cinza muito escuro para frames secundários
-            'secondary_hover': '#2d3748',  # Cinza escuro no hover
-            'accent': '#ef4444',  # Vermelho vibrante para acentos
-            'accent_hover': '#dc2626',  # Vermelho escuro no hover
-            'warning': '#f59e0b',  # Amarelo/laranja para avisos
-            'warning_hover': '#d97706',  # Amarelo escuro no hover
-            'danger': '#ef4444',  # Vermelho para perigo
-            'danger_hover': '#dc2626',  # Vermelho escuro no hover
+            'background': '#1a1a1a',  # Fundo principal muito escuro
+            'card': '#2b2b2b',  # Cor dos cards flutuantes
+            'card_hover': '#333333',  # Hover dos cards
+            'primary': '#4169E1',  # Azul Royal para ações principais
+            'primary_hover': '#3a5fcd',  # Azul Royal escuro no hover
+            'secondary': '#6B7280',  # Cinza médio para botões secundários
+            'secondary_hover': '#4B5563',  # Cinza médio escuro no hover
+            'accent': '#8B5CF6',  # Roxo profundo para acentos
+            'accent_hover': '#7C3AED',  # Roxo profundo escuro no hover
+            'warning': '#F59E0B',  # Amarelo suave para avisos
+            'warning_hover': '#D97706',  # Amarelo escuro no hover
+            'danger': '#EF4444',  # Vermelho suave para perigo
+            'danger_hover': '#DC2626',  # Vermelho escuro no hover
             'transparent': 'transparent',
-            'semi_transparent': '#0f1419',  # Cinza quase preto
-            'glass': '#1a202c',  # Cinza muito escuro para frames
-            'text_primary': '#f9fafb',  # Texto principal cinza muito claro
-            'text_secondary': '#cbd5e1',  # Texto secundário cinza neutro
-            'text_muted': '#94a3b8',  # Texto mudo cinza neutro
-            'border': '#2d3748'  # Bordas cinza escuro
+            'text_primary': '#F9FAFB',  # Texto principal branco suave
+            'text_secondary': '#D1D5DB',  # Texto secundário cinza claro
+            'text_muted': '#9CA3AF',  # Texto mudo cinza médio
+            'border': 'transparent'  # Sem bordas visíveis
         }
+        
+        # Fonte padrão Premium
+        self.font_family = 'Roboto'  # Tentar Roboto, fallback para Segoe UI ou sistema
+        try:
+            # Verificar se Roboto está disponível
+            import tkinter.font as tkfont
+            available_fonts = tkfont.families()
+            if 'Roboto' not in available_fonts and 'Segoe UI' in available_fonts:
+                self.font_family = 'Segoe UI'
+            elif 'Roboto' not in available_fonts:
+                self.font_family = 'System'  # Fallback para fonte do sistema
+        except:
+            self.font_family = 'System'
         
         # Criar interface
         self.criar_interface()
@@ -131,11 +145,11 @@ class TradutorCustomTkinterUX:
     def criar_interface(self):
         """Cria a interface principal com layout otimizado e responsivo"""
         # Configurar grid principal otimizado para melhor distribuição de espaço
-        self.root.grid_columnconfigure(0, weight=1, minsize=280)   # Sidebar esquerda (mínimo 280px)
+        self.root.grid_columnconfigure(0, weight=1, minsize=260)   # Sidebar esquerda (mínimo 260px)
         self.root.grid_columnconfigure(1, weight=2, minsize=500)   # Área central (mínimo 500px)
-        self.root.grid_columnconfigure(2, weight=1, minsize=250)   # Sidebar direita (mínimo 250px)
-        self.root.grid_rowconfigure(0, weight=1, minsize=400)      # Conteúdo principal (expansível)
-        self.root.grid_rowconfigure(1, weight=0, minsize=25)       # Barra de status (altura fixa menor)
+        self.root.grid_columnconfigure(2, weight=1, minsize=240)   # Sidebar direita (mínimo 240px)
+        self.root.grid_rowconfigure(0, weight=1, minsize=300)      # Conteúdo principal (expansível)
+        self.root.grid_rowconfigure(1, weight=0, minsize=40)       # Barra de status (altura fixa)
         
         # Sidebar esquerda
         self.criar_sidebar_esquerda()
@@ -149,28 +163,38 @@ class TradutorCustomTkinterUX:
         # Barra de status
         self.criar_barra_status()
     
+    def get_font(self, size=12, weight="normal"):
+        """Retorna fonte padronizada com família, tamanho e peso"""
+        return ctk.CTkFont(family=self.font_family, size=size, weight=weight)
+    
     # Header removido para dar mais espaço às funcionalidades principais
     
     def criar_sidebar_esquerda(self):
-        """Cria a sidebar esquerda com todas as opções de carregamento de dataset - versão ultra-compacta"""
-        sidebar_frame = ctk.CTkFrame(self.root, corner_radius=10, fg_color=self.cores['glass'])
-        sidebar_frame.grid(row=0, column=0, sticky="nsew", padx=(12, 6), pady=(8, 12))  # Aproveitar espaço do header removido
+        """Cria a sidebar esquerda com todas as opções de carregamento de dataset - Premium Dark Mode"""
+        sidebar_frame = ctk.CTkFrame(
+            self.root, 
+            corner_radius=15, 
+            fg_color=self.cores['card'],
+            border_width=0
+        )
+        sidebar_frame.grid(row=0, column=0, sticky="nsew", padx=(10, 5), pady=(10, 10))
         
-        # Título da sidebar - mais compacto
+        # Título da sidebar - Premium Compacto
         sidebar_title = ctk.CTkLabel(
             sidebar_frame,
             text="Configurações",
-            font=ctk.CTkFont(size=13, weight="bold"),
+            font=self.get_font(size=14, weight="bold"),
             text_color=self.cores['text_primary']
         )
-        sidebar_title.pack(pady=8)
+        sidebar_title.pack(pady=(10, 8))
         
-        # Container scrollável para configurações
+        # Container scrollável para configurações - Ultra Compacto
         config_container = ctk.CTkScrollableFrame(
             sidebar_frame, 
-            fg_color="transparent"
+            fg_color="transparent",
+            border_width=0
         )
-        config_container.pack(fill="both", expand=True, padx=12, pady=(0, 12))  # Reduzir padding
+        config_container.pack(fill="both", expand=True, padx=10, pady=(0, 8))
         
         # Seleção de tipo de arquivo
         self.criar_selecao_tipo_arquivo(config_container)
@@ -185,84 +209,100 @@ class TradutorCustomTkinterUX:
         self.criar_botoes_acao(config_container)
     
     def criar_selecao_tipo_arquivo(self, parent):
-        """Cria a seleção de tipo de arquivo com layout organizado - versão compacta"""
-        # Frame para tipo de arquivo - mais compacto
-        tipo_frame = ctk.CTkFrame(parent, corner_radius=8, fg_color=self.cores['semi_transparent'])
-        tipo_frame.pack(fill="x", pady=(0, 8))  # Reduzir espaçamento
+        """Cria a seleção de tipo de arquivo com layout organizado - Premium Dark Mode Compacto"""
+        # Frame para tipo de arquivo - Card Ultra Compacto
+        tipo_frame = ctk.CTkFrame(
+            parent, 
+            corner_radius=12, 
+            fg_color=self.cores['background'],
+            border_width=0
+        )
+        tipo_frame.pack(fill="x", pady=(0, 8))
         
-        # Título do frame - mais compacto
+        # Título do frame - Ultra Compacto
         ctk.CTkLabel(
             tipo_frame,
             text="Tipo de Arquivo",
-            font=ctk.CTkFont(size=11, weight="bold"),
+            font=self.get_font(size=12, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(pady=6)
+        ).pack(pady=(8, 6))
         
-        # Container para tipos - mais compacto
-        tipos_container = ctk.CTkFrame(tipo_frame, fg_color="transparent")
-        tipos_container.pack(fill="x", padx=10, pady=(0, 8))  # Reduzir padding
+        # Container para tipos - Premium Compacto
+        tipos_container = ctk.CTkFrame(tipo_frame, fg_color="transparent", border_width=0)
+        tipos_container.pack(fill="x", padx=10, pady=(0, 10))
         
         self.tipo_arquivo = ctk.StringVar(value="CSV")
         tipos = [("CSV", "CSV"), ("Excel", "Excel"), ("SQLite", "SQLite")]
         
-        for text, value in tipos:
+        # Radio buttons horizontais - Compacto
+        radios_frame = ctk.CTkFrame(tipos_container, fg_color="transparent", border_width=0)
+        radios_frame.pack(fill="x", pady=(0, 8))
+        
+        for i, (text, value) in enumerate(tipos):
             radio = ctk.CTkRadioButton(
-                tipos_container,
+                radios_frame,
                 text=text,
                 variable=self.tipo_arquivo,
                 value=value,
-                font=ctk.CTkFont(size=10),  # Reduzir de 12 para 10
+                font=self.get_font(size=11),
                 fg_color=self.cores['primary'],
                 hover_color=self.cores['primary_hover'],
-                radiobutton_width=14,  # Reduzir de 16 para 14
-                radiobutton_height=14,  # Reduzir de 16 para 14
+                radiobutton_width=14,
+                radiobutton_height=14,
                 text_color=self.cores['text_primary'],
                 command=self.atualizar_visibilidade_tabela_sqlite
             )
-            radio.pack(anchor="w", pady=(0, 2))  # Reduzir espaçamento
+            # Distribuir horizontalmente
+            radio.pack(side="left", padx=(0, 12) if i < len(tipos) - 1 else 0)
         
-        # Botão selecionar arquivo - design mais sutil
+        # Botão selecionar arquivo - Ultra Compacto
         btn_selecionar = ctk.CTkButton(
             tipos_container,
             text="Selecionar Arquivo",
-            font=ctk.CTkFont(size=11, weight="bold"),
-            height=30,
-            corner_radius=6,
+            font=self.get_font(size=12, weight="bold"),
+            height=36,
+            corner_radius=8,
             fg_color=self.cores['primary'],
             hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=self.selecionar_arquivo
         )
-        btn_selecionar.pack(fill="x", pady=(6, 0))
+        btn_selecionar.pack(fill="x", pady=(4, 0))
     
     def criar_selecao_idiomas(self, parent):
-        """Cria a seleção de idiomas com layout organizado - versão compacta"""
-        # Frame para idiomas com bordas arredondadas - mais compacto
-        idiomas_frame = ctk.CTkFrame(parent, corner_radius=8, fg_color=self.cores['semi_transparent'])
-        idiomas_frame.pack(fill="x", pady=(0, 10))  # Reduzir espaçamento
+        """Cria a seleção de idiomas com layout organizado - Premium Dark Mode Compacto"""
+        # Frame para idiomas - Card Ultra Compacto
+        idiomas_frame = ctk.CTkFrame(
+            parent, 
+            corner_radius=12, 
+            fg_color=self.cores['background'],
+            border_width=0
+        )
+        idiomas_frame.pack(fill="x", pady=(0, 8))
         
-        # Título do frame - mais compacto
+        # Título do frame - Ultra Compacto
         ctk.CTkLabel(
             idiomas_frame,
             text="Idiomas",
-            font=ctk.CTkFont(size=11, weight="bold"),
+            font=self.get_font(size=12, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(pady=8)
+        ).pack(pady=(8, 6))
         
-        # Container para os idiomas - mais compacto
-        idiomas_container = ctk.CTkFrame(idiomas_frame, fg_color="transparent")
-        idiomas_container.pack(fill="x", padx=10, pady=(0, 10))  # Reduzir padding
+        # Container para os idiomas - Premium Compacto
+        idiomas_container = ctk.CTkFrame(idiomas_frame, fg_color="transparent", border_width=0)
+        idiomas_container.pack(fill="x", padx=10, pady=(0, 10))
         
-        # Idioma de origem - mais compacto
-        origem_frame = ctk.CTkFrame(idiomas_container, fg_color="transparent")
-        origem_frame.pack(fill="x", pady=(0, 10))  # Reduzir espaçamento
+        # Idioma de origem - Premium Compacto
+        origem_frame = ctk.CTkFrame(idiomas_container, fg_color="transparent", border_width=0)
+        origem_frame.pack(fill="x", pady=(0, 10))
         
         ctk.CTkLabel(
             origem_frame,
             text="Idioma de Origem:",
-            font=ctk.CTkFont(size=10, weight="bold"),  # Reduzir de 14 para 10
+            font=self.get_font(size=11, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(anchor="w", pady=(0, 4))  # Reduzir espaçamento
+        ).pack(anchor="w", pady=(0, 4))
         
         idiomas = {
             'en': '🇺🇸 Inglês', 'pt': '🇧🇷 Português', 'es': '🇪🇸 Espanhol',
@@ -274,10 +314,10 @@ class TradutorCustomTkinterUX:
         self.combo_idioma_origem = ctk.CTkComboBox(
             origem_frame,
             values=list(idiomas.values()),
-            font=ctk.CTkFont(size=10),  # Reduzir de 13 para 10
-            height=26,  # Reduzir de 32 para 26
-            corner_radius=5,  # Reduzir de 6 para 5
-            fg_color=self.cores['glass'],
+            font=self.get_font(size=11),
+            height=32,
+            corner_radius=6,
+            fg_color=self.cores['card'],
             button_color=self.cores['primary'],
             button_hover_color=self.cores['primary_hover'],
             text_color=self.cores['text_primary']
@@ -286,24 +326,24 @@ class TradutorCustomTkinterUX:
         self.combo_idioma_origem.pack(fill="x")
         self.combo_idioma_origem.bind("<<ComboboxSelected>>", self.atualizar_idioma_origem)
         
-        # Idioma de destino - mais compacto
-        destino_frame = ctk.CTkFrame(idiomas_container, fg_color="transparent")
+        # Idioma de destino - Premium Compacto
+        destino_frame = ctk.CTkFrame(idiomas_container, fg_color="transparent", border_width=0)
         destino_frame.pack(fill="x")
         
         ctk.CTkLabel(
             destino_frame,
             text="Idioma de Destino:",
-            font=ctk.CTkFont(size=10, weight="bold"),  # Reduzir de 14 para 10
+            font=self.get_font(size=11, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(anchor="w", pady=(0, 4))  # Reduzir espaçamento
+        ).pack(anchor="w", pady=(0, 4))
         
         self.combo_idioma_destino = ctk.CTkComboBox(
             destino_frame,
             values=list(idiomas.values()),
-            font=ctk.CTkFont(size=10),  # Reduzir de 13 para 10
-            height=26,  # Reduzir de 32 para 26
-            corner_radius=5,  # Reduzir de 6 para 5
-            fg_color=self.cores['glass'],
+            font=self.get_font(size=11),
+            height=32,
+            corner_radius=6,
+            fg_color=self.cores['card'],
             button_color=self.cores['primary'],
             button_hover_color=self.cores['primary_hover'],
             text_color=self.cores['text_primary']
@@ -313,131 +353,138 @@ class TradutorCustomTkinterUX:
         self.combo_idioma_destino.bind("<<ComboboxSelected>>", self.atualizar_idioma_destino)
     
     def criar_configuracoes_avancadas(self, parent):
-        """Cria as configurações avançadas com sliders organizados - versão compacta"""
-        # Frame para configurações avançadas - mais compacto
-        config_frame = ctk.CTkFrame(parent, corner_radius=8, fg_color=self.cores['semi_transparent'])
-        config_frame.pack(fill="x", pady=(0, 10))  # Reduzir espaçamento
+        """Cria as configurações avançadas com sliders organizados - Premium Dark Mode Compacto"""
+        # Frame para configurações avançadas - Card Ultra Compacto
+        config_frame = ctk.CTkFrame(
+            parent, 
+            corner_radius=12, 
+            fg_color=self.cores['background'],
+            border_width=0
+        )
+        config_frame.pack(fill="x", pady=(0, 8))
         
-        # Título do frame - mais compacto
+        # Título do frame - Ultra Compacto
         ctk.CTkLabel(
             config_frame,
             text="Configurações Avançadas",
-            font=ctk.CTkFont(size=11, weight="bold"),
+            font=self.get_font(size=12, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(pady=8)
+        ).pack(pady=(8, 6))
         
-        # Container para configurações - mais compacto
-        config_container = ctk.CTkFrame(config_frame, fg_color="transparent")
-        config_container.pack(fill="x", padx=10, pady=(0, 10))  # Reduzir padding
+        # Container para configurações - Premium Compacto
+        config_container = ctk.CTkFrame(config_frame, fg_color="transparent", border_width=0)
+        config_container.pack(fill="x", padx=10, pady=(0, 10))
         
-        # Tamanho do lote - mais compacto
-        lote_frame = ctk.CTkFrame(config_container, fg_color="transparent")
-        lote_frame.pack(fill="x", pady=(0, 10))  # Reduzir espaçamento
+        # Tamanho do lote - Ultra Compacto
+        lote_frame = ctk.CTkFrame(config_container, fg_color="transparent", border_width=0)
+        lote_frame.pack(fill="x", pady=(0, 10))
         
-        # Label e valor em linha - mais compacto
-        lote_header = ctk.CTkFrame(lote_frame, fg_color="transparent")
+        # Label e valor em linha - Ultra Compacto
+        lote_header = ctk.CTkFrame(lote_frame, fg_color="transparent", border_width=0)
         lote_header.pack(fill="x")
         
         ctk.CTkLabel(
             lote_header,
             text="Tamanho do Lote:",
-            font=ctk.CTkFont(size=10),  # Reduzir de 14 para 10
+            font=self.get_font(size=11),
             text_color=self.cores['text_primary']
         ).pack(side="left")
         
         self.label_lote = ctk.CTkLabel(
             lote_header,
             text="15",
-            font=ctk.CTkFont(size=10, weight="bold"),  # Reduzir de 13 para 10
+            font=self.get_font(size=11, weight="bold"),
             text_color=self.cores['primary']
         )
         self.label_lote.pack(side="right")
         
-        # Slider com melhor aparência - mais compacto
+        # Slider Ultra Compacto (menos largo)
         self.slider_lote = ctk.CTkSlider(
             lote_frame,
             from_=5,
             to=50,
             number_of_steps=45,
-            height=14,  # Reduzir de 18 para 14
-            corner_radius=6,  # Reduzir de 8 para 6
-            fg_color=self.cores['glass'],
+            height=14,
+            corner_radius=6,
+            fg_color=self.cores['card'],
             progress_color=self.cores['primary'],
             button_color=self.cores['primary'],
             button_hover_color=self.cores['primary_hover']
         )
         self.slider_lote.set(15)
-        self.slider_lote.pack(fill="x", pady=(6, 0))  # Reduzir espaçamento
+        self.slider_lote.pack(fill="x", pady=(4, 0))
         self.slider_lote.configure(command=self.atualizar_label_lote)
         
-        # Delay - mais compacto
-        delay_frame = ctk.CTkFrame(config_container, fg_color="transparent")
+        # Delay - Ultra Compacto
+        delay_frame = ctk.CTkFrame(config_container, fg_color="transparent", border_width=0)
         delay_frame.pack(fill="x")
         
-        # Label e valor em linha - mais compacto
-        delay_header = ctk.CTkFrame(delay_frame, fg_color="transparent")
+        # Label e valor em linha - Ultra Compacto
+        delay_header = ctk.CTkFrame(delay_frame, fg_color="transparent", border_width=0)
         delay_header.pack(fill="x")
         
         ctk.CTkLabel(
             delay_frame,
             text="Delay (ms):",
-            font=ctk.CTkFont(size=10)  # Reduzir de 14 para 10
-        ).pack(anchor="w", pady=(10, 3))  # Reduzir espaçamento
+            font=self.get_font(size=11),
+            text_color=self.cores['text_primary']
+        ).pack(anchor="w", pady=(0, 4))
         
         self.label_delay = ctk.CTkLabel(
             delay_header,
             text="0.3s",
-            font=ctk.CTkFont(size=10, weight="bold"),  # Reduzir de 13 para 10
+            font=self.get_font(size=11, weight="bold"),
             text_color=self.cores['primary']
         )
         self.label_delay.pack(side="right")
         
-        # Slider com melhor aparência - mais compacto
+        # Slider Ultra Compacto (menos largo)
         self.slider_delay = ctk.CTkSlider(
             delay_frame,
             from_=100,
             to=1000,
             number_of_steps=18,
-            height=14,  # Reduzir de 18 para 14
-            corner_radius=6,  # Reduzir de 8 para 6
-            fg_color=self.cores['glass'],
+            height=14,
+            corner_radius=6,
+            fg_color=self.cores['card'],
             progress_color=self.cores['primary'],
             button_color=self.cores['primary'],
             button_hover_color=self.cores['primary_hover']
         )
         self.slider_delay.set(300)
-        self.slider_delay.pack(fill="x", pady=(6, 0))  # Reduzir espaçamento
+        self.slider_delay.pack(fill="x", pady=(4, 0))
         self.slider_delay.configure(command=self.atualizar_label_delay)
     
     def criar_botoes_acao(self, parent):
-        """Cria os botões de ação com layout organizado - versão compacta"""
-        # Frame para botões - mais compacto
-        botoes_frame = ctk.CTkFrame(parent, fg_color="transparent")
-        botoes_frame.pack(fill="x", pady=(0, 10))  # Reduzir espaçamento
+        """Cria os botões de ação com layout organizado - Premium Dark Mode Compacto"""
+        # Frame para botões - Premium Compacto
+        botoes_frame = ctk.CTkFrame(parent, fg_color="transparent", border_width=0)
+        botoes_frame.pack(fill="x", pady=(0, 8))
         
-        # Botão salvar configurações - design mais sutil
+        # Botão salvar configurações - Premium Compacto
         btn_salvar = ctk.CTkButton(
             botoes_frame,
             text="Salvar Configurações",
-            font=ctk.CTkFont(size=9),
-            height=28,
-            corner_radius=5,
-            fg_color=self.cores['primary'],
-            hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            font=self.get_font(size=11),
+            height=32,
+            corner_radius=8,
+            fg_color=self.cores['secondary'],
+            hover_color=self.cores['secondary_hover'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=self.salvar_configuracoes
         )
         btn_salvar.pack(fill="x")
     
     def criar_area_central(self):
         """Cria a área central com seleção de colunas e preview dos dados"""
-        central_frame = ctk.CTkFrame(self.root, fg_color="transparent")
-        central_frame.grid(row=0, column=1, sticky="nsew", padx=6, pady=(8, 12))  # Aproveitar espaço do header removido
+        central_frame = ctk.CTkFrame(self.root, fg_color="transparent", border_width=0)
+        central_frame.grid(row=0, column=1, sticky="nsew", padx=5, pady=(10, 10))
         
-        # Configurar grid da área central - altura equilibrada para 18 linhas
+        # Configurar grid da área central - CRÍTICO: Preview deve expandir
         central_frame.grid_columnconfigure(0, weight=1)
-        central_frame.grid_rowconfigure(0, weight=0, minsize=80)  # Card superior ultra-compacto (altura fixa)
-        central_frame.grid_rowconfigure(1, weight=1, minsize=470)  # Card inferior proporcional para 18 linhas
+        central_frame.grid_rowconfigure(0, weight=0, minsize=120)  # Card superior compacto
+        central_frame.grid_rowconfigure(1, weight=1, minsize=200)  # Card Preview DEVE expandir (weight=1)
         
         # Card superior - Seleção de colunas (ultra-compacto)
         self.criar_card_selecao_colunas(central_frame)
@@ -446,33 +493,38 @@ class TradutorCustomTkinterUX:
         self.criar_card_preview_dados(central_frame)
     
     def criar_card_selecao_colunas(self, parent):
-        """Cria o card superior para seleção de colunas para traduzir - versão compacta"""
-        # Frame principal do card - altura reduzida
-        card_frame = ctk.CTkFrame(parent, corner_radius=12, fg_color=self.cores['glass'])
-        card_frame.grid(row=0, column=0, sticky="ew", pady=(0, 6), padx=0)  # Espaçamento mínimo
+        """Cria o card superior para seleção de colunas para traduzir - Premium Dark Mode Compacto"""
+        # Frame principal do card - Card Premium Compacto
+        card_frame = ctk.CTkFrame(
+            parent, 
+            corner_radius=15, 
+            fg_color=self.cores['card'],
+            border_width=0
+        )
+        card_frame.grid(row=0, column=0, sticky="ew", pady=(0, 8), padx=0)
         
-        # Título do card - mais compacto
+        # Título do card - Ultra Compacto
         ctk.CTkLabel(
             card_frame,
             text="Seleção de Colunas para Traduzir",
-            font=ctk.CTkFont(size=14, weight="bold"),
+            font=self.get_font(size=13, weight="bold"),
             text_color=self.cores['text_primary']
         ).pack(pady=(10, 8))
         
-        # Container para as colunas - espaçamento reduzido
-        colunas_container = ctk.CTkFrame(card_frame, fg_color="transparent")
-        colunas_container.pack(fill="x", padx=15, pady=(0, 12))
+        # Container para as colunas - Ultra Compacto
+        colunas_container = ctk.CTkFrame(card_frame, fg_color="transparent", border_width=0)
+        colunas_container.pack(fill="x", padx=12, pady=(0, 10))
         
-        # Label explicativo - mais compacto
+        # Label explicativo - Premium Compacto
         ctk.CTkLabel(
             colunas_container,
             text="Selecione as colunas que deseja traduzir:",
-            font=ctk.CTkFont(size=11),
+            font=self.get_font(size=11),
             text_color=self.cores['text_secondary']
-        ).pack(anchor="w", pady=(0, 6))
+        ).pack(anchor="w", pady=(0, 8))
         
-        # Frame para organizar colunas em linhas horizontais - altura reduzida
-        self.colunas_container_horizontal = ctk.CTkFrame(colunas_container, fg_color="transparent")
+        # Frame para organizar colunas em linhas horizontais - Premium Compacto
+        self.colunas_container_horizontal = ctk.CTkFrame(colunas_container, fg_color="transparent", border_width=0)
         self.colunas_container_horizontal.pack(fill="x")
         
         # Dicionário para armazenar os checkboxes das colunas
@@ -482,130 +534,138 @@ class TradutorCustomTkinterUX:
         self.label_colunas_placeholder = ctk.CTkLabel(
             self.colunas_container_horizontal,
             text="Carregue um dataset para ver as colunas disponíveis",
-            font=ctk.CTkFont(size=11),
+            font=self.get_font(size=11),
             text_color=self.cores['text_muted']
         )
-        self.label_colunas_placeholder.pack(pady=12)
+        self.label_colunas_placeholder.pack(pady=10)
         
-        # Frame para botões de tradução - mais compacto
-        btn_frame = ctk.CTkFrame(colunas_container, fg_color="transparent")
+        # Frame para botões de tradução - Premium Compacto
+        btn_frame = ctk.CTkFrame(colunas_container, fg_color="transparent", border_width=0)
         btn_frame.pack(fill="x", pady=(8, 0))
         
-        # Botão iniciar tradução - design mais sutil
+        # Botão iniciar tradução - Ultra Compacto
         self.btn_iniciar = ctk.CTkButton(
             btn_frame,
             text="Iniciar Tradução",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            height=32,
-            corner_radius=6,
+            font=self.get_font(size=12, weight="bold"),  # Negrito para destacar ação principal
+            height=36,
+            corner_radius=8,
             fg_color=self.cores['primary'],
             hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=self.iniciar_traducao
         )
         self.btn_iniciar.pack(side="left", padx=(0, 6), fill="x", expand=True)
         
-        # Botão parar tradução - design mais sutil
+        # Botão parar tradução - Vermelho suave para ação destrutiva
         self.btn_parar = ctk.CTkButton(
             btn_frame,
             text="Parar Tradução",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            height=32,
-            corner_radius=6,
-            fg_color=self.cores['accent'],
-            hover_color=self.cores['accent_hover'],
-            text_color=self.cores['text_primary'],
+            font=self.get_font(size=12, weight="bold"),
+            height=36,
+            corner_radius=8,
+            fg_color="#c62828",  # Vermelho suave/carmim para ação destrutiva
+            hover_color="#b71c1c",  # Vermelho mais escuro no hover
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=self.parar_traducao,
             state="disabled"
         )
         self.btn_parar.pack(side="left", padx=(6, 0), fill="x", expand=True)
     
     def criar_card_preview_dados(self, parent):
-        """Cria o card inferior para preview dos dados"""
-        # Frame principal do card
-        card_frame = ctk.CTkFrame(parent, corner_radius=15, fg_color=self.cores['secondary'])
-        card_frame.grid(row=1, column=0, sticky="nsew", pady=(2, 0), padx=0)  # Espaçamento mínimo
+        """Cria o card inferior para preview dos dados - Premium Dark Mode Compacto"""
+        # Frame principal do card - Card Premium Compacto
+        card_frame = ctk.CTkFrame(
+            parent, 
+            corner_radius=15, 
+            fg_color=self.cores['card'],
+            border_width=0
+        )
+        card_frame.grid(row=1, column=0, sticky="nsew", pady=(0, 0), padx=0)
         
-        # Configurar grid do card - altura proporcional para 18 linhas
+        # Configurar grid do card - CRÍTICO: Área de dados DEVE expandir
         card_frame.grid_columnconfigure(0, weight=1)
-        card_frame.grid_rowconfigure(0, weight=0, minsize=35)  # Header ultra-compacto
-        card_frame.grid_rowconfigure(1, weight=1, minsize=400)  # Área de dados proporcional para 18 linhas
+        card_frame.grid_rowconfigure(0, weight=0, minsize=50)  # Header compacto
+        card_frame.grid_rowconfigure(1, weight=1, minsize=150)  # Área de dados DEVE expandir (weight=1)
         
-        # Header do card com título e controles - apenas informações do dataset
-        header_frame = ctk.CTkFrame(card_frame, fg_color="transparent")
-        header_frame.grid(row=0, column=0, sticky="ew", padx=12, pady=4)  # Header ultra-compacto
+        # Header do card com título e controles - Ultra Compacto
+        header_frame = ctk.CTkFrame(card_frame, fg_color="transparent", border_width=0)
+        header_frame.grid(row=0, column=0, sticky="ew", padx=12, pady=(8, 6))
         
-        # Título e informações - mais compacto
-        info_frame = ctk.CTkFrame(header_frame, fg_color="transparent")
+        # Título e informações - Premium Compacto
+        info_frame = ctk.CTkFrame(header_frame, fg_color="transparent", border_width=0)
         info_frame.pack(side="left", fill="y")
         
         ctk.CTkLabel(
             info_frame,
             text="Preview dos Dados",
-            font=ctk.CTkFont(size=13, weight="bold"),
+            font=self.get_font(size=13, weight="bold"),
             text_color=self.cores['text_primary']
         ).pack(anchor="w")
         
-        # Label para informações do dataset - mais compacto
+        # Label para informações do dataset - Premium Compacto
         self.label_info_dataset = ctk.CTkLabel(
             info_frame,
             text="Nenhum dataset carregado",
-            font=ctk.CTkFont(size=10),  # Fonte menor
+            font=self.get_font(size=11),
             text_color=self.cores['text_muted']
         )
-        self.label_info_dataset.pack(anchor="w", pady=(2, 0))  # Espaçamento reduzido
+        self.label_info_dataset.pack(anchor="w", pady=(3, 0))
         
-        # Remover controles da direita - apenas informações do dataset
+        # Área de visualização dos dados - Premium Compacto (CRÍTICO: sticky="nsew")
+        data_frame = ctk.CTkFrame(card_frame, fg_color="transparent", border_width=0)
+        data_frame.grid(row=1, column=0, sticky="nsew", padx=12, pady=(0, 12))
         
-        # Área de visualização dos dados - espaçamento equilibrado
-        data_frame = ctk.CTkFrame(card_frame, fg_color="transparent")
-        data_frame.grid(row=1, column=0, sticky="nsew", padx=12, pady=(3, 10))  # Espaçamento equilibrado para 18 linhas
-        
-        # Frame para a tabela
-        table_frame = ctk.CTkFrame(data_frame, fg_color="transparent")
+        # Frame para a tabela - CRÍTICO: Deve preencher todo o espaço
+        table_frame = ctk.CTkFrame(data_frame, fg_color="transparent", border_width=0)
         table_frame.pack(fill="both", expand=True)
         
         # Criar Treeview para mostrar os dados como tabela
         import tkinter as tk
         from tkinter import ttk
         
-        # Frame para conter o Treeview
-        tree_container = ctk.CTkFrame(table_frame, fg_color="transparent")
+        # Frame para conter o Treeview - CRÍTICO: sticky="nsew"
+        tree_container = ctk.CTkFrame(table_frame, fg_color="transparent", border_width=0)
         tree_container.pack(fill="both", expand=True)
         
-        # Criar Treeview
-        self.tree = ttk.Treeview(tree_container, show="headings", height=20)  # Altura proporcional para 18 linhas
+        # Criar Treeview - CRÍTICO: Deve preencher o container
+        self.tree = ttk.Treeview(tree_container, show="headings", height=15)
         
         # Configurar scrollbars personalizadas
         vsb = ttk.Scrollbar(tree_container, orient="vertical", command=self.tree.yview)
         hsb = ttk.Scrollbar(tree_container, orient="horizontal", command=self.tree.xview)
         self.tree.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
         
-        # Layout da tabela
+        # Layout da tabela - CRÍTICO: sticky="nsew" para preencher
         self.tree.grid(row=0, column=0, sticky="nsew")
         vsb.grid(row=0, column=1, sticky="ns")
         hsb.grid(row=1, column=0, sticky="ew")
         
-        # Configurar grid weights
+        # Configurar grid weights - CRÍTICO: Permitir expansão
         tree_container.grid_columnconfigure(0, weight=1)
         tree_container.grid_rowconfigure(0, weight=1)
         
-        # Configurar estilo da tabela para tema escuro
+        # Configurar estilo da tabela para Premium Dark Mode (sem bordas visíveis)
         style = ttk.Style()
-        style.theme_use("clam")  # Tema mais neutro, sem cores azuladas
+        style.theme_use("clam")
         style.configure(
             "Treeview",
-            background=self.cores['glass'],
+            background=self.cores['card'],
             foreground=self.cores['text_primary'],
-            fieldbackground=self.cores['glass'],
+            fieldbackground=self.cores['card'],
             borderwidth=0,
-            font=('Consolas', 9)
+            relief="flat",
+            font=(self.font_family, 10)
         )
         style.configure(
             "Treeview.Heading",
             background=self.cores['primary'],
             foreground=self.cores['text_primary'],
-            font=('Consolas', 9, 'bold')
+            font=(self.font_family, 10, 'bold'),
+            borderwidth=0,
+            relief="flat"
         )
         style.map(
             "Treeview",
@@ -613,22 +673,24 @@ class TradutorCustomTkinterUX:
             foreground=[('selected', self.cores['text_primary'])]
         )
         
-        # Personalizar barras de rolagem para combinar com o tema
+        # Personalizar barras de rolagem Premium
         style.configure(
             "Vertical.TScrollbar",
-            background=self.cores['glass'],
-            troughcolor=self.cores['secondary'],
-            bordercolor=self.cores['border'],
+            background=self.cores['card'],
+            troughcolor=self.cores['background'],
+            bordercolor='transparent',
             arrowcolor=self.cores['text_secondary'],
-            width=12  # Largura da barra vertical
+            width=14,
+            borderwidth=0
         )
         style.configure(
             "Horizontal.TScrollbar",
-            background=self.cores['glass'],
-            troughcolor=self.cores['secondary'],
-            bordercolor=self.cores['border'],
+            background=self.cores['card'],
+            troughcolor=self.cores['background'],
+            bordercolor='transparent',
             arrowcolor=self.cores['text_secondary'],
-            height=12  # Altura da barra horizontal
+            height=14,
+            borderwidth=0
         )
         
         # Aplicar estilos personalizados às barras de rolagem
@@ -639,179 +701,200 @@ class TradutorCustomTkinterUX:
         style.map(
             "Vertical.TScrollbar",
             background=[('active', self.cores['primary']), ('pressed', self.cores['primary_hover'])],
-            troughcolor=[('active', self.cores['secondary_hover'])]
+            troughcolor=[('active', self.cores['card_hover'])]
         )
         style.map(
             "Horizontal.TScrollbar",
             background=[('active', self.cores['primary']), ('pressed', self.cores['primary_hover'])],
-            troughcolor=[('active', self.cores['secondary_hover'])]
+            troughcolor=[('active', self.cores['card_hover'])]
         )
         
 
     
     def criar_sidebar_direita(self):
-        """Cria a sidebar direita focada nos logs de atividades - versão compacta"""
-        sidebar_frame = ctk.CTkFrame(self.root, corner_radius=10, fg_color=self.cores['glass'])
-        sidebar_frame.grid(row=0, column=2, sticky="nsew", padx=(6, 12), pady=(8, 12))  # Aproveitar espaço do header removido
+        """Cria a sidebar direita focada nos logs de atividades - Premium Dark Mode Compacto"""
+        sidebar_frame = ctk.CTkFrame(
+            self.root, 
+            corner_radius=15, 
+            fg_color=self.cores['card'],
+            border_width=0
+        )
+        sidebar_frame.grid(row=0, column=2, sticky="nsew", padx=(5, 10), pady=(10, 10))
         
-        # Título da sidebar - mais compacto
+        # Título da sidebar - Premium Compacto
         sidebar_title = ctk.CTkLabel(
             sidebar_frame,
             text="Log de Atividades",
-            font=ctk.CTkFont(size=13, weight="bold"),
+            font=self.get_font(size=14, weight="bold"),
             text_color=self.cores['text_primary']
         )
-        sidebar_title.pack(pady=8)
+        sidebar_title.pack(pady=(12, 10))
         
-        # Container para logs - mais compacto
+        # Container para logs - Premium Compacto
         log_container = ctk.CTkScrollableFrame(
             sidebar_frame, 
-            fg_color="transparent"
+            fg_color="transparent",
+            border_width=0
         )
-        log_container.pack(fill="both", expand=True, padx=12, pady=(0, 12))  # Reduzir padding
+        log_container.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         
         # Log de atividades
         self.criar_log_atividades(log_container)
     
     def criar_log_atividades(self, parent):
-        """Cria o log de atividades com layout organizado - versão compacta"""
-        log_frame = ctk.CTkFrame(parent, corner_radius=8, fg_color=self.cores['semi_transparent'])
+        """Cria o log de atividades com layout organizado - Premium Dark Mode Compacto"""
+        log_frame = ctk.CTkFrame(
+            parent, 
+            corner_radius=12, 
+            fg_color=self.cores['background'],
+            border_width=0
+        )
         log_frame.pack(fill="both", expand=True)
         
-        # Título do frame - mais compacto
+        # Título do frame - Ultra Compacto
         ctk.CTkLabel(
             log_frame,
             text="Histórico de Atividades",
-            font=ctk.CTkFont(size=11, weight="bold"),
+            font=self.get_font(size=12, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(pady=8)
+        ).pack(pady=(8, 6))
         
-        # Textbox para log - altura proporcional
+        # Textbox para log - Fonte maior para legibilidade
         self.textbox_log = ctk.CTkTextbox(
             log_frame,
-            font=ctk.CTkFont(size=9, family="Consolas"),  # Reduzir de 11 para 9
-            corner_radius=8,  # Reduzir de 10 para 8
-            height=350  # Aumentar para 350 para ficar proporcional
+            font=ctk.CTkFont(size=12, family="Consolas"),  # Aumentado de 9 para 12
+            corner_radius=8,
+            height=300,
+            fg_color=self.cores['card'],
+            border_width=0
         )
-        self.textbox_log.pack(fill="both", expand=True, padx=12, pady=(0, 12))  # Reduzir padding
+        self.textbox_log.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         
-        # Botão limpar log - design mais sutil
+        # Botão limpar log - Premium Compacto
         btn_limpar = ctk.CTkButton(
             log_frame,
             text="Limpar Log",
-            font=ctk.CTkFont(size=9),
-            height=28,
-            corner_radius=5,
-            fg_color=self.cores['primary'],
-            hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            font=self.get_font(size=11),
+            height=32,
+            corner_radius=8,
+            fg_color=self.cores['secondary'],
+            hover_color=self.cores['secondary_hover'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=self.limpar_log
         )
-        btn_limpar.pack(pady=(0, 12))
+        btn_limpar.pack(fill="x", padx=10, pady=(0, 10))
         
-        # Separador visual
-        separator = ctk.CTkFrame(log_frame, height=1, fg_color=self.cores['border'])
+        # Separador visual - Premium (invisível)
+        separator = ctk.CTkFrame(log_frame, height=1, fg_color="transparent")
         separator.pack(fill="x", pady=(0, 8))
         
-        # Botões de exportação - mais compactos
+        # Botões de exportação - Premium Compacto
         export_label = ctk.CTkLabel(
             log_frame,
             text="Exportar Dataset:",
-            font=ctk.CTkFont(size=9, weight="bold"),
+            font=self.get_font(size=11, weight="bold"),
             text_color=self.cores['text_primary']
         )
-        export_label.pack(anchor="w", pady=(0, 6))
+        export_label.pack(anchor="w", padx=10, pady=(0, 6))
         
-        # Botão exportar CSV - design mais sutil
+        # Botão exportar CSV - Ultra Compacto
         btn_csv = ctk.CTkButton(
             log_frame,
             text="Exportar CSV",
-            font=ctk.CTkFont(size=9),
-            height=26,
-            corner_radius=5,
-            fg_color=self.cores['primary'],
-            hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            font=self.get_font(size=11),
+            height=36,
+            corner_radius=8,
+            fg_color=self.cores['secondary'],
+            hover_color=self.cores['secondary_hover'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=lambda: self.exportar_resultado('CSV')
         )
-        btn_csv.pack(fill="x", pady=(0, 4))
+        btn_csv.pack(fill="x", padx=10, pady=(0, 6))
         
-        # Botão exportar Excel - design mais sutil
+        # Botão exportar Excel - Ultra Compacto
         btn_excel = ctk.CTkButton(
             log_frame,
             text="Exportar Excel",
-            font=ctk.CTkFont(size=9),
-            height=26,
-            corner_radius=5,
-            fg_color=self.cores['primary'],
-            hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            font=self.get_font(size=11),
+            height=36,
+            corner_radius=8,
+            fg_color=self.cores['secondary'],
+            hover_color=self.cores['secondary_hover'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=lambda: self.exportar_resultado('Excel')
         )
-        btn_excel.pack(fill="x", pady=(0, 0))
+        btn_excel.pack(fill="x", padx=10, pady=(0, 10))
     
     def criar_barra_status(self):
-        """Cria a barra de status inferior organizada e responsiva - versão compacta com progresso"""
-        status_bar = ctk.CTkFrame(self.root, corner_radius=0, fg_color=self.cores['glass'])
-        status_bar.grid(row=1, column=0, columnspan=3, sticky="ew", padx=0, pady=(0, 0))  # Ajustar para nova estrutura sem header
+        """Cria a barra de status inferior organizada e responsiva - Premium Dark Mode Compacto"""
+        status_bar = ctk.CTkFrame(
+            self.root, 
+            corner_radius=0, 
+            fg_color=self.cores['card'],
+            border_width=0
+        )
+        status_bar.grid(row=1, column=0, columnspan=3, sticky="ew", padx=0, pady=(0, 0))
         
-        # Status à esquerda - mais compacto
+        # Status à esquerda - Premium Compacto
         self.label_status_bar = ctk.CTkLabel(
             status_bar,
             text="Pronto",
-            font=ctk.CTkFont(size=10),  # Reduzir de 12 para 10
+            font=self.get_font(size=11),
             text_color=self.cores['text_secondary']
         )
-        self.label_status_bar.pack(side="left", padx=12, pady=6)  # Reduzir padding
+        self.label_status_bar.pack(side="left", padx=12, pady=8)
         
-        # Barra de progresso no centro - mais compacta
-        progress_frame = ctk.CTkFrame(status_bar, fg_color="transparent")
-        progress_frame.pack(side="left", padx=20, pady=6)
+        # Barra de progresso no centro - Premium Compacto
+        progress_frame = ctk.CTkFrame(status_bar, fg_color="transparent", border_width=0)
+        progress_frame.pack(side="left", padx=12, pady=8)
         
         ctk.CTkLabel(
             progress_frame,
             text="Progresso:",
-            font=ctk.CTkFont(size=9, weight="bold"),
+            font=self.get_font(size=10, weight="bold"),
             text_color=self.cores['text_primary']
-        ).pack(side="left", padx=(0, 5))
+        ).pack(side="left", padx=(0, 6))
         
         self.progress_bar = ctk.CTkProgressBar(
             progress_frame,
-            height=10,  # Altura reduzida
-            width=100,  # Largura fixa para não ocupar muito espaço
-            corner_radius=5,
-            fg_color=self.cores['glass'],
-            progress_color=self.cores['primary']
+            height=20,  # Aumentado de 14 para 20 (mais visível)
+            width=120,  # Aumentado de 100 para 120
+            corner_radius=8,
+            fg_color=self.cores['background'],
+            progress_color='#3b8ed0'  # Azul mais visível (#3b8ed0)
         )
-        self.progress_bar.pack(side="left", padx=(0, 5))
+        self.progress_bar.pack(side="left", padx=(0, 6))
         self.progress_bar.set(0)
         
-        # Label para mostrar porcentagem - mais compacto
+        # Label para mostrar porcentagem - Premium Compacto
         self.label_progress = ctk.CTkLabel(
             progress_frame,
             text="0%",
-            font=ctk.CTkFont(size=9),
+            font=self.get_font(size=10),
             text_color=self.cores['primary']
         )
         self.label_progress.pack(side="left")
         
-        # Status da tradução à direita - mais compacto
+        # Status da tradução à direita - Premium Compacto
         self.label_status_traducao = ctk.CTkLabel(
             status_bar,
             text="Pronto para traduzir",
-            font=ctk.CTkFont(size=9),
+            font=self.get_font(size=11),
             text_color=self.cores['text_secondary']
         )
-        self.label_status_traducao.pack(side="right", padx=12, pady=6)
+        self.label_status_traducao.pack(side="right", padx=12, pady=8)
         
-        # Informações à direita - mais compacto
+        # Informações à direita - Premium Compacto
         self.label_info = ctk.CTkLabel(
             status_bar,
             text="",
-            font=ctk.CTkFont(size=9),  # Reduzir de 10 para 9
+            font=self.get_font(size=10),
             text_color=self.cores['text_muted']
         )
-        self.label_info.pack(side="right", padx=12, pady=6)  # Reduzir padding
+        self.label_info.pack(side="right", padx=12, pady=8)
     
     # Métodos de funcionalidade (implementação básica)
     def atualizar_visibilidade_tabela_sqlite(self):
@@ -946,46 +1029,55 @@ class TradutorCustomTkinterUX:
             if len(tabelas) == 1:
                 return tabelas[0]
 
-            # Diálogo melhorado usando CTkToplevel
+            # Diálogo Premium usando CTkToplevel
             dialog = ctk.CTkToplevel(self.root)
             dialog.title("🗄️ Selecionar Tabela SQLite")
-            dialog.geometry("400x200")
+            dialog.geometry("450x250")
+            dialog.configure(fg_color=self.cores['background'])
             dialog.transient(self.root)
             dialog.grab_set()
             dialog.resizable(False, False)
             
             # Centralizar diálogo
             dialog.update_idletasks()
-            x = (dialog.winfo_screenwidth() // 2) - (400 // 2)
-            y = (dialog.winfo_screenheight() // 2) - (200 // 2)
-            dialog.geometry(f"400x200+{x}+{y}")
-
-            # Título
-            ctk.CTkLabel(
-                dialog, 
-                text="🗄️ Selecionar Tabela", 
-                font=ctk.CTkFont(size=16, weight="bold")
-            ).pack(pady=(20, 10))
+            x = (dialog.winfo_screenwidth() // 2) - (450 // 2)
+            y = (dialog.winfo_screenheight() // 2) - (250 // 2)
+            dialog.geometry(f"450x250+{x}+{y}")
             
-            # Descrição
-            ctk.CTkLabel(
-                dialog, 
-                text=f"Banco: {os.path.basename(filename)}\nTabelas encontradas: {len(tabelas)}",
-                font=ctk.CTkFont(size=12),
-                text_color=self.cores['text_muted']
-            ).pack(pady=(0, 15))
+            # Frame principal Premium
+            main_frame = ctk.CTkFrame(dialog, fg_color=self.cores['card'], corner_radius=15, border_width=0)
+            main_frame.pack(fill="both", expand=True, padx=20, pady=20)
 
-            # Combo box para seleção
+            # Título Premium
+            ctk.CTkLabel(
+                main_frame, 
+                text="🗄️ Selecionar Tabela", 
+                font=self.get_font(size=18, weight="bold"),
+                text_color=self.cores['text_primary']
+            ).pack(pady=(20, 12))
+            
+            # Descrição Premium
+            ctk.CTkLabel(
+                main_frame, 
+                text=f"Banco: {os.path.basename(filename)}\nTabelas encontradas: {len(tabelas)}",
+                font=self.get_font(size=12),
+                text_color=self.cores['text_muted']
+            ).pack(pady=(0, 20))
+
+            # Combo box para seleção - Premium
             combo = ctk.CTkComboBox(
-                dialog, 
+                main_frame, 
                 values=tabelas, 
-                width=300,
-                fg_color=self.cores['glass'],
+                width=350,
+                height=38,
+                fg_color=self.cores['background'],
                 button_color=self.cores['primary'],
-                button_hover_color=self.cores['primary_hover']
+                button_hover_color=self.cores['primary_hover'],
+                font=self.get_font(size=12),
+                text_color=self.cores['text_primary']
             )
             combo.set(tabelas[0])
-            combo.pack(pady=(0, 20))
+            combo.pack(pady=(0, 24))
 
             escolha = {"tabela": None}
 
@@ -993,14 +1085,19 @@ class TradutorCustomTkinterUX:
                 escolha["tabela"] = combo.get()
                 dialog.destroy()
 
-            # Botão confirmar
+            # Botão confirmar - Premium
             ctk.CTkButton(
-                dialog, 
+                main_frame, 
                 text="Confirmar", 
                 command=confirmar,
-                width=120,
+                width=160,
+                height=44,
+                corner_radius=10,
                 fg_color=self.cores['primary'],
-                hover_color=self.cores['primary_hover']
+                hover_color=self.cores['primary_hover'],
+                text_color="#ffffff",  # Branco puro para máxima legibilidade
+                border_width=0,
+                font=self.get_font(size=14, weight="bold")
             ).pack()
             
             dialog.wait_window()
@@ -1156,19 +1253,19 @@ class TradutorCustomTkinterUX:
                 if col_global < len(self.colunas_originais):
                     col = self.colunas_originais[col_global]
                     
-                    # Checkbox para a coluna - mais compacto
+                    # Checkbox para a coluna - Premium
                     checkbox = ctk.CTkCheckBox(
                         linha_frame,
                         text=col,
-                        font=ctk.CTkFont(size=10),  # Fonte menor
+                        font=self.get_font(size=11),
                         text_color=self.cores['text_primary'],
                         fg_color=self.cores['primary'],
                         hover_color=self.cores['primary_hover'],
-                        corner_radius=3,  # Bordas mais arredondadas
-                        checkbox_width=14,  # Checkbox menor
-                        checkbox_height=14
+                        corner_radius=4,
+                        checkbox_width=18,
+                        checkbox_height=18
                     )
-                    checkbox.grid(row=0, column=col_idx, padx=2, pady=1, sticky="ew")  # Espaçamento reduzido
+                    checkbox.grid(row=0, column=col_idx, padx=4, pady=4, sticky="ew")
                     
                     # Armazenar referência
                     self.checkboxes_colunas[col] = checkbox
@@ -1223,13 +1320,14 @@ class TradutorCustomTkinterUX:
             self.log_atividade(f"❌ Falha ao gerar preview da tabela: {exc}")
             # Fallback para texto simples se a tabela falhar
             try:
-                # Criar um textbox temporário para mostrar erro
+                # Criar um textbox temporário para mostrar erro - Premium
                 if not hasattr(self, 'textbox_fallback'):
                     self.textbox_fallback = ctk.CTkTextbox(
                         self.tree.master,
                         font=ctk.CTkFont(size=10, family="Consolas"),
                         corner_radius=10,
-                        fg_color=self.cores['glass']
+                        fg_color=self.cores['card'],
+                        border_width=0
                     )
                     self.textbox_fallback.pack(fill="both", expand=True)
                 
@@ -1759,8 +1857,8 @@ class TradutorCustomTkinterUX:
             cor_secundaria = self.cores['primary_hover']
             icone = "i"
         elif tipo == "warning":
-            cor_primaria = self.cores['warning']
-            cor_secundaria = self.cores['warning_hover']
+            cor_primaria = '#3b8ed0'  # Azul para avisos (consistente com tema)
+            cor_secundaria = '#2d6fa3'  # Azul escuro no hover
             icone = "!"
         elif tipo == "error":
             cor_primaria = self.cores['danger']
@@ -1788,42 +1886,43 @@ class TradutorCustomTkinterUX:
         )
         icon_label.pack()
         
-        # Título compacto
+        # Título Premium
         title_label = ctk.CTkLabel(
             header_frame,
             text=titulo,
-            font=ctk.CTkFont(size=14, weight="bold"),
+            font=self.get_font(size=16, weight="bold"),
             text_color=self.cores['text_primary']
         )
-        title_label.pack(pady=(6, 0))
+        title_label.pack(pady=(8, 0))
         
-        # Mensagem compacta
-        message_frame = ctk.CTkFrame(main_frame, fg_color="transparent")
-        message_frame.pack(fill="x", padx=16, pady=(0, 12))
+        # Mensagem Premium - Contraste melhorado
+        message_frame = ctk.CTkFrame(main_frame, fg_color="transparent", border_width=0)
+        message_frame.pack(fill="x", padx=20, pady=(0, 20))
         
         message_label = ctk.CTkLabel(
             message_frame,
             text=mensagem,
-            font=ctk.CTkFont(size=11),
-            text_color=self.cores['text_secondary'],
-            wraplength=320,
+            font=self.get_font(size=12),
+            text_color='#dce4ee',  # Cinza claro para melhor contraste
+            wraplength=340,
             justify="center"
         )
         message_label.pack()
         
-        # Botão OK com design melhorado
-        btn_frame = ctk.CTkFrame(main_frame, fg_color="transparent")
-        btn_frame.pack(fill="x", pady=(0, 16))
+        # Botão OK Premium
+        btn_frame = ctk.CTkFrame(main_frame, fg_color="transparent", border_width=0)
+        btn_frame.pack(fill="x", pady=(0, 20))
         
         btn_ok = ctk.CTkButton(
             btn_frame,
             text="OK",
-            font=ctk.CTkFont(size=13, weight="bold"),
-            height=32,
-            corner_radius=8,
+            font=self.get_font(size=14, weight="bold"),
+            height=42,
+            corner_radius=10,
             fg_color=cor_primaria,
             hover_color=cor_secundaria,
-            text_color=self.cores['text_primary'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=dialog.destroy
         )
         btn_ok.pack()
@@ -1862,74 +1961,76 @@ class TradutorCustomTkinterUX:
         y = (dialog.winfo_screenheight() // 2) - (280 // 2)
         dialog.geometry(f"420x280+{x}+{y}")
         
-        # Frame principal compacto
-        main_frame = ctk.CTkFrame(dialog, fg_color=self.cores['secondary'], corner_radius=12)
-        main_frame.pack(fill="both", expand=True, padx=16, pady=16)
+        # Frame principal Premium
+        main_frame = ctk.CTkFrame(dialog, fg_color=self.cores['card'], corner_radius=15, border_width=0)
+        main_frame.pack(fill="both", expand=True, padx=20, pady=20)
         
-        # Header compacto com ícone e título
-        header_frame = ctk.CTkFrame(main_frame, fg_color="transparent")
-        header_frame.pack(fill="x", pady=(12, 8))
+        # Header Premium com ícone e título
+        header_frame = ctk.CTkFrame(main_frame, fg_color="transparent", border_width=0)
+        header_frame.pack(fill="x", pady=(16, 12))
         
-        # Ícone pequeno e discreto
+        # Ícone Premium
         icon_label = ctk.CTkLabel(
             header_frame,
             text="?",
-            font=ctk.CTkFont(size=20),
+            font=self.get_font(size=24),
             text_color=self.cores['primary']
         )
         icon_label.pack()
         
-        # Título compacto
+        # Título Premium
         title_label = ctk.CTkLabel(
             header_frame,
             text=titulo,
-            font=ctk.CTkFont(size=14, weight="bold"),
+            font=self.get_font(size=16, weight="bold"),
             text_color=self.cores['text_primary']
         )
-        title_label.pack(pady=(6, 0))
+        title_label.pack(pady=(8, 0))
         
-        # Mensagem compacta
-        message_frame = ctk.CTkFrame(main_frame, fg_color="transparent")
-        message_frame.pack(fill="x", padx=16, pady=(0, 12))
+        # Mensagem Premium - Contraste melhorado
+        message_frame = ctk.CTkFrame(main_frame, fg_color="transparent", border_width=0)
+        message_frame.pack(fill="x", padx=20, pady=(0, 20))
         
         message_label = ctk.CTkLabel(
             message_frame,
             text=mensagem,
-            font=ctk.CTkFont(size=11),
-            text_color=self.cores['text_secondary'],
-            wraplength=320,
+            font=self.get_font(size=12),
+            text_color='#dce4ee',  # Cinza claro para melhor contraste
+            wraplength=340,
             justify="center"
         )
         message_label.pack()
         
-        # Botões com design melhorado
-        btn_frame = ctk.CTkFrame(main_frame, fg_color="transparent")
-        btn_frame.pack(fill="x", pady=(0, 16))
+        # Botões Premium
+        btn_frame = ctk.CTkFrame(main_frame, fg_color="transparent", border_width=0)
+        btn_frame.pack(fill="x", pady=(0, 20))
         
-        # Botão Sim com design mais sutil
+        # Botão Sim Premium
         btn_sim = ctk.CTkButton(
             btn_frame,
             text="Sim",
-            font=ctk.CTkFont(size=13, weight="bold"),
-            height=32,
-            corner_radius=8,
+            font=self.get_font(size=14, weight="bold"),
+            height=42,
+            corner_radius=10,
             fg_color=self.cores['primary'],
             hover_color=self.cores['primary_hover'],
-            text_color=self.cores['text_primary'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=lambda: self._confirmar_dialogo(dialog, resposta, True)
         )
-        btn_sim.pack(side="left", padx=(0, 8), fill="x", expand=True)
+        btn_sim.pack(side="left", padx=(0, 10), fill="x", expand=True)
         
-        # Botão Não com design mais sutil
+        # Botão Não Premium
         btn_nao = ctk.CTkButton(
             btn_frame,
             text="Não",
-            font=ctk.CTkFont(size=13, weight="bold"),
-            height=32,
-            corner_radius=8,
-            fg_color=self.cores['glass'],
+            font=self.get_font(size=14, weight="bold"),
+            height=42,
+            corner_radius=10,
+            fg_color=self.cores['secondary'],
             hover_color=self.cores['secondary_hover'],
-            text_color=self.cores['text_primary'],
+            text_color="#ffffff",  # Branco puro para máxima legibilidade
+            border_width=0,
             command=lambda: self._confirmar_dialogo(dialog, resposta, False)
         )
         btn_nao.pack(side="left", padx=(8, 0), fill="x", expand=True)
