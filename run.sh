@@ -2,7 +2,7 @@
 
 # Script de inicialização para o Tradutor de Dados Universal - Desktop
 # Autor: Sistema de Tradução Universal
-# Data: $(date)
+# Data: 2025
 
 # Obter o diretório onde está este script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -186,7 +186,7 @@ if [ ${#missing_deps[@]} -ne 0 ]; then
         echo "📦 Instalando dependências do sistema para CustomTkinter..."
         
         # Instalar dependências do sistema para CustomTkinter
-        local pkg_manager=$(detect_package_manager)
+        pkg_manager=$(detect_package_manager)
         case $pkg_manager in
             "pacman")
                 echo "📦 Instalando dependências CustomTkinter via pacman (Arch/CachyOS)..."

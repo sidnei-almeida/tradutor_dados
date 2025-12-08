@@ -109,7 +109,7 @@ install_deps() {
             echo "Tentando instalar dependências principais individualmente..."
             
             # Dependências principais
-            deps=("pandas" "deep_translator" "openpyxl" "xlrd")
+            deps=("pandas" "deep_translator" "openpyxl" "xlrd" "customtkinter")
             for dep in "${deps[@]}"; do
                 echo "📦 Instalando $dep..."
                 pip install "$dep"
@@ -119,7 +119,7 @@ install_deps() {
         echo "⚠️  Arquivo requirements.txt não encontrado!"
         echo "Instalando dependências principais..."
         
-        deps=("pandas" "deep_translator" "openpyxl" "xlrd")
+        deps=("pandas" "deep_translator" "openpyxl" "xlrd" "customtkinter")
         for dep in "${deps[@]}"; do
             echo "📦 Instalando $dep..."
             pip install "$dep"
@@ -144,7 +144,7 @@ update_deps() {
         pip install --upgrade -r requirements.txt
     else
         # Atualizar dependências principais
-        deps=("pandas" "deep_translator" "openpyxl" "xlrd")
+        deps=("pandas" "deep_translator" "openpyxl" "xlrd" "customtkinter")
         for dep in "${deps[@]}"; do
             echo "🔄 Atualizando $dep..."
             pip install --upgrade "$dep"
@@ -190,7 +190,7 @@ show_status() {
             # Verificar dependências
             echo ""
             echo "📦 Dependências instaladas:"
-            deps=("pandas" "deep_translator" "openpyxl" "xlrd")
+            deps=("pandas" "deep_translator" "openpyxl" "xlrd" "customtkinter")
             for dep in "${deps[@]}"; do
                 if python -c "import $dep" &> /dev/null; then
                     echo "   ✅ $dep"
@@ -208,18 +208,12 @@ show_status() {
     fi
     
     echo ""
-            echo "📁 Arquivos da aplicação:"
-        if [ -f "app_customtkinter.py" ]; then
-            echo "   ✅ app_customtkinter.py (CustomTkinter - RECOMENDADO)"
-        else
-            echo "   ❌ app_customtkinter.py"
-        fi
-        
-        if [ -f "app_desktop.py" ]; then
-            echo "   ✅ app_desktop.py"
-        else
-            echo "   ❌ app_desktop.py"
-        fi
+    echo "📁 Arquivos da aplicação:"
+    if [ -f "app_customtkinter_ux.py" ]; then
+        echo "   ✅ app_customtkinter_ux.py (CustomTkinter - RECOMENDADO)"
+    else
+        echo "   ❌ app_customtkinter_ux.py"
+    fi
     
     if [ -f "requirements.txt" ]; then
         echo "   ✅ requirements.txt"
